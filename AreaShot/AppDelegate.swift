@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         launchAtLoginItem.target = self
         menu.addItem(launchAtLoginItem)
         menu.addItem(.separator())
+        menu.addItem(withTitle: "About AreaShot", action: #selector(showAbout), keyEquivalent: "").target = self
         // No target: terminate(_:) travels the responder chain to NSApp.
         menu.addItem(withTitle: "Quit AreaShot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         return menu
@@ -27,10 +28,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.isVisible = true
 
         guard let button = statusItem.button else { return }
-        let image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Capture Selection")
+        let image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: nil)
         image?.isTemplate = true
         button.image = image
         button.toolTip = "AreaShot — click to capture a selection, right-click for options"
+        // VoiceOver reads the help text instead of the tooltip, which mentions right-clicking.
+        button.setAccessibilityLabel("AreaShot")
+        button.setAccessibilityHelp("Captures a selection of the screen. For more options, choose Show Menu from the Actions menu.")
         button.target = self
         button.action = #selector(statusItemClicked)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -38,6 +42,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         button.setAccessibilityCustomActions([
             NSAccessibilityCustomAction(name: "Show Menu", target: self, selector: #selector(showMenuForAccessibility))
         ])
+    }
+
+    /// Opening AreaShot again while it runs (e.g. from Spotlight) starts a capture,
+    /// so it stays usable when the notch hides the icon.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        captureSelection()
+        return false
     }
 
     @objc private func showMenuForAccessibility() -> Bool {
@@ -77,6 +88,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } catch {
             NSSound.beep()
         }
+    }
+
+    @objc private func showAbout() {
+        // AreaShot is never the active app, so bring it forward or the panel opens behind other windows.
+        NSApp.activate()
+        NSApp.orderFrontStandardAboutPanel(nil)
     }
 
     @objc private func toggleLaunchAtLogin() {

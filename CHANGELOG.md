@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-09-25
+
+### Added
+- Opening AreaShot again while it's running, for example from Spotlight, starts a capture. This helps when the notch hides the icon.
+- **About AreaShot** in the menu shows which version you have.
+
+### Changed
+- VoiceOver announces the icon as "AreaShot" and explains how to open the menu, instead of mentioning a right-click.
+
 ## [1.1.0] - 2026-09-25
 
 ### Added
@@ -46,7 +55,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/frvnzz/AreaShot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/frvnzz/AreaShot/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/frvnzz/AreaShot/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/frvnzz/AreaShot/compare/v1.0.1...v1.0.2

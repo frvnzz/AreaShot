@@ -4,7 +4,7 @@ A tiny macOS menu bar app that starts a selection screenshot, like pressing **�
 
 - One click on the menu bar icon starts the capture.
 - Uses your macOS Screenshot settings for save location, floating thumbnail, and so on.
-- No Dock icon, no windows, no network access.
+- No Dock icon, no settings window, no network access.
 - Requires macOS 14 or later. Runs natively on Apple silicon and Intel Macs.
 
 ## Install
@@ -25,8 +25,9 @@ To check your download, put `SHA256SUMS.txt` from the release next to it and run
 | Action | Result |
 | --- | --- |
 | **Click** | Start a selection screenshot |
-| **Right-click** or **Control-click** | Open the menu: Capture Selection, Launch at Login, Quit AreaShot |
+| **Right-click** or **Control-click** | Open the menu: Capture Selection, Launch at Login, About AreaShot, Quit AreaShot |
 | **⌘-drag** the icon out of the menu bar | Quit AreaShot |
+| Open AreaShot again while it's running, e.g. from Spotlight | Start a selection screenshot |
 
 With **VoiceOver**, press **VO-Space** on the icon to capture, or press **VO-Command-Space** and choose **Show Menu** to open the menu.
 
@@ -79,6 +80,8 @@ AreaShot only starts macOS's own `/usr/sbin/screencapture -i -p` when you click 
 
 ## Update
 
+To see which version you have, right-click the icon and choose **About AreaShot**.
+
 1. Quit AreaShot.
 2. Download the new DMG from the [latest release](https://github.com/frvnzz/AreaShot/releases/latest) and drag AreaShot into Applications. Choose **Replace** when asked.
 3. Open AreaShot again.
@@ -98,7 +101,7 @@ Nothing else is left behind.
 ## Troubleshooting
 
 **I can't find the icon.**
-On MacBooks with a notch, macOS hides menu bar icons that don't fit. Quit or hide some other menu bar apps, or hold ⌘ and drag icons to rearrange them. Don't drag AreaShot's icon out of the menu bar, because that quits it.
+On MacBooks with a notch, macOS hides menu bar icons that don't fit. Quit or hide some other menu bar apps, or hold ⌘ and drag icons to rearrange them. Don't drag AreaShot's icon out of the menu bar, because that quits it. Until then, you can still capture by opening AreaShot again from Spotlight or Applications.
 
 **Screenshots show only the desktop wallpaper, or macOS keeps asking for permission.**
 AreaShot doesn't have Screen Recording permission, or you allowed an older build. In **System Settings → Privacy & Security → Screen & System Audio Recording**, remove AreaShot with **−**, then capture again and allow it. You can also reset the permission in Terminal:
