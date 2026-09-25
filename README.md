@@ -2,15 +2,10 @@
 
 A tiny macOS menu bar app that starts a selection screenshot, like pressing **⌘⇧4**, with one click.
 
-## Usage
-
-| Action | Result |
-| --- | --- |
-| Click the viewfinder icon | Start a selection screenshot. Drag to select, press Space to switch to window mode, press Esc to cancel. |
-| Right-click (or Control-click) | Menu: Capture Selection, Launch at Login, Quit |
-| ⌘-drag the icon out of the menu bar | Quit AreaShot |
-
-Screenshots follow your regular macOS Screenshot settings for save location, floating thumbnail, and so on. AreaShot has no Dock icon and no windows.
+- One click on the menu bar icon starts the capture.
+- Uses your macOS Screenshot settings for save location, floating thumbnail, and so on.
+- No Dock icon, no windows, no network access.
+- Requires macOS 14 or later. Runs natively on Apple silicon and Intel Macs.
 
 ## Install
 
@@ -19,50 +14,102 @@ Screenshots follow your regular macOS Screenshot settings for save location, flo
 3. Open AreaShot. It isn't notarized by Apple, so macOS blocks the first launch:
    - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the AreaShot message.
    - Or run `xattr -dr com.apple.quarantine /Applications/AreaShot.app` in Terminal, then open it again.
-4. Optional: right-click the menu bar icon and choose **Launch at Login**.
+4. Look for the viewfinder icon in the menu bar.
 
-Requires macOS 14 or later. It runs natively on both Apple silicon and Intel Macs.
+To check your download, put `SHA256SUMS.txt` from the release next to it and run `shasum -a 256 -c SHA256SUMS.txt`.
+
+## Usage
+
+### The menu bar icon
+
+| Action | Result |
+| --- | --- |
+| **Click** | Start a selection screenshot |
+| **Right-click** or **Control-click** | Open the menu: Capture Selection, Launch at Login, Quit AreaShot |
+| **⌘-drag** the icon out of the menu bar | Quit AreaShot |
+
+### While selecting
+
+AreaShot uses the macOS screenshot tool, so the usual ⌘⇧4 controls work:
+
+| Key or action | Result |
+| --- | --- |
+| Drag | Select an area. The screenshot is taken when you release. |
+| **Space** before dragging | Switch to window mode, then click a window to capture it |
+| **Option**-click a window | Capture the window without its shadow |
+| Hold **Space** while dragging | Move the selection |
+| Hold **Shift** while dragging | Lock the width or the height |
+| Hold **Option** while dragging | Resize from the center |
+| Hold **Control** when you finish | Copy the screenshot to the clipboard instead of saving a file |
+| **Esc** | Cancel |
+
+### Quit AreaShot
+
+Right-click the icon and choose **Quit AreaShot**. You can also hold ⌘ and drag the icon out of the menu bar.
+
+To start it again, open AreaShot from Applications, Spotlight or Launchpad.
+
+### Start AreaShot at login
+
+Right-click the icon and choose **Launch at Login**. A checkmark means it's on. Choose it again to turn it off.
+
+It also appears in **System Settings → General → Login Items**. If you switch it off there, choosing **Launch at Login** opens that settings page, because macOS only lets you turn it back on there.
+
+### Change where screenshots are saved
+
+AreaShot has no settings of its own. It follows the macOS Screenshot settings:
+
+1. Press **⌘⇧5**.
+2. Click **Options** in the toolbar.
+3. Choose a folder under **Save to**, or turn **Show Floating Thumbnail** on or off.
+4. Press **Esc** to close the toolbar.
+
+The next AreaShot capture uses the new settings.
 
 ## Privacy and permissions
 
 AreaShot only starts macOS's own `/usr/sbin/screencapture -i -p` when you click the icon or choose **Capture Selection**. It never captures anything by itself.
 
-- **Screen Recording:** macOS gives this permission to the app that starts `screencapture`, so the first capture may ask you to allow AreaShot. The permission covers the whole screen, but AreaShot uses it only for captures you start. You can revoke it at any time in System Settings → Privacy & Security → Screen & System Audio Recording.
+- **Screen Recording:** macOS gives this permission to the app that starts `screencapture`, so the first capture may ask you to allow AreaShot. The permission covers the whole screen, but AreaShot uses it only for captures you start. You can revoke it at any time in **System Settings → Privacy & Security → Screen & System Audio Recording**.
 - **No network access.** No analytics, no update checks, no background activity.
 - **No other permissions:** no Accessibility, no keyboard monitoring or global hotkeys, no clipboard or file access. Screenshots go wherever your macOS Screenshot settings put them. AreaShot never reads them.
-- **Launch at Login** is off by default and only turns on when you choose it. It uses the system Login Items list, so you can also remove it in System Settings → General → Login Items.
+- **No stored data.** AreaShot saves no settings or files. Launch at Login is kept by macOS in its Login Items list.
 
-AreaShot is ad-hoc signed, not signed with an Apple Developer ID. macOS ties the Screen Recording permission to the exact build, so you'll need to grant it again after each update or rebuild. If the old entry stays in the list, remove it with **−** before you add AreaShot again.
+## Update
 
-## Build
+1. Quit AreaShot.
+2. Download the new DMG from the [latest release](https://github.com/frvnzz/AreaShot/releases/latest) and drag AreaShot into Applications. Choose **Replace** when asked.
+3. Open AreaShot again.
 
-Open `AreaShot.xcodeproj` in Xcode and run it, or build from the command line:
+AreaShot is ad-hoc signed, not signed with an Apple Developer ID. macOS ties the Screen Recording permission to the exact build, so you'll need to allow it again after each update. If the old AreaShot entry stays in the Screen Recording list, remove it with **−** first.
 
-```sh
-xcodebuild -project AreaShot.xcodeproj -scheme AreaShot -configuration Release -derivedDataPath build build
-cp -R build/Build/Products/Release/AreaShot.app /Applications/
-```
+## Uninstall
 
-The first capture may ask for **Screen Recording** permission (see [Privacy and permissions](#privacy-and-permissions)).
+1. If **Launch at Login** is on, right-click the icon and choose it to turn it off.
+2. Quit AreaShot.
+3. Move **AreaShot** from Applications to the Trash.
+4. Optional: remove AreaShot from **System Settings → Privacy & Security → Screen & System Audio Recording**.
 
-## Release
+Nothing else is left behind.
 
-Releases are built and published by GitHub Actions when you push a version tag:
+## Troubleshooting
 
-1. Set `MARKETING_VERSION` in the Xcode project, for example `1.1.0`, following [Semantic Versioning](https://semver.org). Also increase `CURRENT_PROJECT_VERSION` (the build number) by one.
-2. Move the `Unreleased` entries in `CHANGELOG.md` into a new `## [1.1.0] - YYYY-MM-DD` section.
-3. Commit, then tag and push:
-   ```sh
-   git tag -a v1.1.0 -m "AreaShot 1.1.0"
-   git push origin main --follow-tags
-   ```
+**I can't find the icon.**
+On MacBooks with a notch, macOS hides menu bar icons that don't fit. Quit or hide some other menu bar apps, or hold ⌘ and drag icons to rearrange them. Don't drag AreaShot's icon out of the menu bar, because that quits it.
 
-The workflow checks that the tag matches the app version, runs `scripts/release.sh`, and publishes the DMG, zip and checksums. It uses that version's CHANGELOG section as the release notes. You can run `scripts/release.sh` locally to test packaging; the output goes to `build/release/`.
-
-## App icon
-
-The app icon is generated from the `camera.viewfinder` SF Symbol:
+**Screenshots show only the desktop wallpaper, or macOS keeps asking for permission.**
+AreaShot doesn't have Screen Recording permission, or you allowed an older build. In **System Settings → Privacy & Security → Screen & System Audio Recording**, remove AreaShot with **−**, then capture again and allow it. You can also reset the permission in Terminal:
 
 ```sh
-swift scripts/make-icon.swift
+tccutil reset ScreenCapture com.frvnzz.AreaShot
 ```
+
+**macOS says AreaShot can't be opened.**
+It isn't notarized. Follow step 3 under [Install](#install).
+
+**I hear a beep when I click the icon.**
+AreaShot couldn't start the macOS screenshot tool. Try ⌘⇧4. If that doesn't work either, the problem is with macOS, not AreaShot.
+
+## Building and releasing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
