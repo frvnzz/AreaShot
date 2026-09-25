@@ -36,15 +36,17 @@ The first capture may ask for **Screen Recording** permission (System Settings â
 
 ## Release
 
-```sh
-scripts/release.sh
-```
+Releases are built and published by GitHub Actions when you push a version tag:
 
-This builds a universal Release archive and writes `AreaShot-<version>.dmg`, `AreaShot-<version>.zip` and `SHA256SUMS.txt` to `build/release/`. Set the version with `MARKETING_VERSION` in the Xcode project. Publish with a `v<version>` tag, for example:
+1. Set `MARKETING_VERSION` in the Xcode project, for example `1.1.0`.
+2. Move the `Unreleased` entries in `CHANGELOG.md` into a new `## [1.1.0] - YYYY-MM-DD` section.
+3. Commit, then tag and push:
+   ```sh
+   git tag -a v1.1.0 -m "AreaShot 1.1.0"
+   git push origin main --follow-tags
+   ```
 
-```sh
-gh release create v1.0.0 build/release/*.dmg build/release/*.zip build/release/SHA256SUMS.txt
-```
+The workflow checks that the tag matches the app version, runs `scripts/release.sh`, and publishes the DMG, zip and checksums. It uses that version's CHANGELOG section as the release notes. You can run `scripts/release.sh` locally to test packaging; the output goes to `build/release/`.
 
 ## App icon
 
