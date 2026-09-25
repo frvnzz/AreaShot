@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-09-25
+
+### Changed
+- Added unit tests for capturing, the menu bar icon and its menu, VoiceOver support, and Launch at Login. CI runs them on every push, and a release is only published if they pass.
+
 ## [1.2.0] - 2026-09-25
 
 ### Added
@@ -55,7 +60,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/frvnzz/AreaShot/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/frvnzz/AreaShot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/frvnzz/AreaShot/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/frvnzz/AreaShot/compare/v1.0.2...v1.0.3

@@ -6,7 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		BDA2376423254E8890D5C4C6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5FD8D1CBB2C043A4A76C98B7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7BE8071E76564F9B841F2C94;
+			remoteInfo = AreaShot;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		5A3F7FB2A26C44249760A2D1 /* AreaShotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AreaShotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8D9E85B500041D387574D03 /* AreaShot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AreaShot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -16,10 +27,22 @@
 			path = AreaShot;
 			sourceTree = "<group>";
 		};
+		462B5253EC4F48488F0829EF /* AreaShotTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AreaShotTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		0D3740995D7F42599BC31967 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC8ACC2FA1EC4C9286D455E4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				6F23084877284F598F7D61C5 /* AreaShot */,
+				462B5253EC4F48488F0829EF /* AreaShotTests */,
 				D339E9AAD6A14943A0672F6A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				B8D9E85B500041D387574D03 /* AreaShot.app */,
+				5A3F7FB2A26C44249760A2D1 /* AreaShotTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = B8D9E85B500041D387574D03 /* AreaShot.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F7A156024D594B1384BA6E2B /* AreaShotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 995D955F95B44F66A975E370 /* Build configuration list for PBXNativeTarget "AreaShotTests" */;
+			buildPhases = (
+				6EE5F93CB6B04AC39CD48CC7 /* Sources */,
+				AC8ACC2FA1EC4C9286D455E4 /* Frameworks */,
+				80F429538929423BAA9671EE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9BC44D32AF3F48F483ACD0E2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				462B5253EC4F48488F0829EF /* AreaShotTests */,
+			);
+			name = AreaShotTests;
+			packageProductDependencies = (
+			);
+			productName = AreaShotTests;
+			productReference = 5A3F7FB2A26C44249760A2D1 /* AreaShotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					7BE8071E76564F9B841F2C94 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					F7A156024D594B1384BA6E2B = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 7BE8071E76564F9B841F2C94;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				7BE8071E76564F9B841F2C94 /* AreaShot */,
+				F7A156024D594B1384BA6E2B /* AreaShotTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		EB03AFEBDF064A34B19B6F91 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80F429538929423BAA9671EE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,9 +182,49 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6EE5F93CB6B04AC39CD48CC7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		9BC44D32AF3F48F483ACD0E2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7BE8071E76564F9B841F2C94 /* AreaShot */;
+			targetProxy = BDA2376423254E8890D5C4C6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		099A99400651471FB065D0A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 7;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
 		0DFD8BA5A1D6466E8E31B70F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -146,6 +246,31 @@
 			};
 			name = Debug;
 		};
+		139A6F2D213A4A728EE0268A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 7;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
 		3C692B1556074599ADAE2BE1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -164,59 +289,46 @@
 			};
 			name = Release;
 		};
-		139A6F2D213A4A728EE0268A /* Debug */ = {
+		A991C25289844BE7AE58734B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_LSUIElement = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShotTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AreaShot.app/Contents/MacOS/AreaShot";
 			};
 			name = Debug;
 		};
-		099A99400651471FB065D0A1 /* Release */ = {
+		D657F78AB2C04D9C8A5F502B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 6;
-				ENABLE_APP_SANDBOX = NO;
-				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_LSUIElement = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MARKETING_VERSION = 1.2.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShotTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AreaShot.app/Contents/MacOS/AreaShot";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		949D789C7846472D931BC4CC /* Build configuration list for PBXNativeTarget "AreaShot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				139A6F2D213A4A728EE0268A /* Debug */,
+				099A99400651471FB065D0A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		BBACA59C50344ACFAE52A9A4 /* Build configuration list for PBXProject "AreaShot" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -226,11 +338,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		949D789C7846472D931BC4CC /* Build configuration list for PBXNativeTarget "AreaShot" */ = {
+		995D955F95B44F66A975E370 /* Build configuration list for PBXNativeTarget "AreaShotTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				139A6F2D213A4A728EE0268A /* Debug */,
-				099A99400651471FB065D0A1 /* Release */,
+				A991C25289844BE7AE58734B /* Debug */,
+				D657F78AB2C04D9C8A5F502B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

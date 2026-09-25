@@ -3,11 +3,11 @@ import ServiceManagement
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var statusItem: NSStatusItem!
-    private var captureProcess: Process?
+    private(set) var statusItem: NSStatusItem!
+    private let capture: SelectionCapture
     private let launchAtLoginItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
 
-    private lazy var menu: NSMenu = {
+    private(set) lazy var menu: NSMenu = {
         let menu = NSMenu()
         menu.addItem(withTitle: "Capture Selection", action: #selector(captureSelection), keyEquivalent: "").target = self
         menu.addItem(.separator())
@@ -19,6 +19,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: "Quit AreaShot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         return menu
     }()
+
+    init(capture: SelectionCapture = SelectionCapture()) {
+        self.capture = capture
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -58,33 +63,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func statusItemClicked() {
-        // Accessibility presses (e.g. VoiceOver) may have no mouse event; treat them as a plain click.
-        let event = NSApp.currentEvent
-        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
-            showMenu()
-        } else {
+        switch StatusItemClick(event: NSApp.currentEvent) {
+        case .capture:
             captureSelection()
+        case .showMenu:
+            showMenu()
         }
     }
 
     private func showMenu() {
-        launchAtLoginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        launchAtLoginItem.state = LaunchAtLogin.menuState(for: SMAppService.mainApp.status)
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
         statusItem.menu = nil
     }
 
-    /// Runs the same interactive selection capture as Cmd-Shift-4, honoring the
-    /// user's Screenshot settings (save location, floating thumbnail, etc.).
     @objc private func captureSelection() {
-        guard captureProcess?.isRunning != true else { return }
-
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-        process.arguments = ["-i", "-p"]
         do {
-            try process.run()
-            captureProcess = process
+            try capture.start()
         } catch {
             NSSound.beep()
         }
@@ -99,14 +95,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func toggleLaunchAtLogin() {
         let service = SMAppService.mainApp
         do {
-            switch service.status {
-            case .enabled:
-                try service.unregister()
-            case .requiresApproval:
-                // Registered, but switched off in System Settings. Only the user can turn it back on there.
-                SMAppService.openSystemSettingsLoginItems()
-            default:
+            switch LaunchAtLogin.action(for: service.status) {
+            case .register:
                 try service.register()
+            case .unregister:
+                try service.unregister()
+            case .openSystemSettings:
+                SMAppService.openSystemSettingsLoginItems()
             }
         } catch {
             let alert = NSAlert(error: error)

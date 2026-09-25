@@ -47,6 +47,14 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      - name: Test
+        run: |
+          xcodebuild test \
+            -project AreaShot.xcodeproj \
+            -scheme AreaShot \
+            -destination 'platform=macOS' \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
+
       - name: Build and package
         run: scripts/release.sh
 

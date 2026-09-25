@@ -11,7 +11,17 @@ cp -R build/Build/Products/Release/AreaShot.app /Applications/
 
 Requires Xcode 27 or later. The app is ad-hoc signed, so macOS asks for Screen Recording permission again after each rebuild.
 
-CI builds every push to `main` and every pull request with warnings treated as errors.
+## Test
+
+Run the unit tests in Xcode with ⌘U, or from the command line:
+
+```sh
+xcodebuild test -project AreaShot.xcodeproj -scheme AreaShot -destination 'platform=macOS'
+```
+
+The tests use [Swift Testing](https://developer.apple.com/documentation/testing) and run inside the app, so an AreaShot icon appears in the menu bar while they run. They never start a real screenshot or change Launch at Login: capture tests run `/bin/sleep` in place of `screencapture`.
+
+CI builds and tests every push to `main` and every pull request with warnings treated as errors. Releases are only published if the tests pass.
 
 ## Release
 

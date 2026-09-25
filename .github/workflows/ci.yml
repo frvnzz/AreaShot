@@ -35,3 +35,11 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=macOS' \
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
+
+      - name: Test
+        run: |
+          xcodebuild test \
+            -project AreaShot.xcodeproj \
+            -scheme AreaShot \
+            -destination 'platform=macOS' \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES
