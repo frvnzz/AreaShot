@@ -25,7 +25,7 @@ Releases are built and published by GitHub Actions when you push a version tag:
    git push origin main --follow-tags
    ```
 
-The workflow checks that the tag matches the app version, runs `scripts/release.sh`, and publishes the DMG, zip and checksums. It uses that version's CHANGELOG section as the release notes, followed by `.github/release-footer.md`.
+The workflow checks that the tagged commit is on `main` and that the tag matches the app version, then runs `scripts/release.sh`, and publishes the DMG, zip and checksums. It uses that version's CHANGELOG section as the release notes, followed by `.github/release-footer.md`.
 
 You can run `scripts/release.sh` locally to test packaging. The output goes to `build/release/`.
 

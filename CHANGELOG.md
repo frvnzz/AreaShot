@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+- Releases are only published from commits on `main`, and only one release workflow runs at a time.
+
 ## [1.0.2] - 2026-09-25
 
 ### Fixed
