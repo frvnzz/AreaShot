@@ -28,6 +28,8 @@ To check your download, put `SHA256SUMS.txt` from the release next to it and run
 | **Right-click** or **Control-click** | Open the menu: Capture Selection, Launch at Login, Quit AreaShot |
 | **⌘-drag** the icon out of the menu bar | Quit AreaShot |
 
+With **VoiceOver**, press **VO-Space** on the icon to capture, or press **VO-Command-Space** and choose **Show Menu** to open the menu.
+
 ### While selecting
 
 AreaShot uses the macOS screenshot tool, so the usual ⌘⇧4 controls work:

@@ -34,6 +34,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         button.target = self
         button.action = #selector(statusItemClicked)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        // VoiceOver can't right-click, so offer the menu in its Actions menu (VO-Command-Space).
+        button.setAccessibilityCustomActions([
+            NSAccessibilityCustomAction(name: "Show Menu", target: self, selector: #selector(showMenuForAccessibility))
+        ])
+    }
+
+    @objc private func showMenuForAccessibility() -> Bool {
+        // The menu blocks until it closes. Open it after returning, so VoiceOver isn't left waiting on the action.
+        DispatchQueue.main.async { self.showMenu() }
+        return true
     }
 
     @objc private func statusItemClicked() {

@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-09-25
+
+### Added
+- VoiceOver users can open the menu (Capture Selection, Launch at Login, Quit): press VO-Command-Space on the icon and choose Show Menu.
+
 ## [1.0.3] - 2026-09-25
 
 ### Security
@@ -41,7 +46,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/frvnzz/AreaShot/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/frvnzz/AreaShot/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/frvnzz/AreaShot/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/frvnzz/AreaShot/compare/v1.0.0...v1.0.1
