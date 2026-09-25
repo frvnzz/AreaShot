@@ -9,7 +9,7 @@ xcodebuild -project AreaShot.xcodeproj -scheme AreaShot -configuration Release -
 cp -R build/Build/Products/Release/AreaShot.app /Applications/
 ```
 
-Requires Xcode 27 or later. The app is ad-hoc signed, so macOS asks for Screen Recording permission again after each rebuild.
+Requires Xcode 27 or later. CI and releases use Xcode 27.0 on GitHub's `xcode-27` runner, set by `DEVELOPER_DIR` in both workflows. When you move to a newer Xcode, update both workflows and this line together. The app is ad-hoc signed, so macOS asks for Screen Recording permission again after each rebuild.
 
 ## Test
 
@@ -35,7 +35,7 @@ Releases are built and published by GitHub Actions when you push a version tag:
    git push origin main --follow-tags
    ```
 
-The workflow checks that the tagged commit is on `main` and that the tag matches the app version, then runs `scripts/release.sh`, and publishes the DMG, zip and checksums. It uses that version's CHANGELOG section as the release notes, followed by `.github/release-footer.md`.
+The workflow checks that the tagged commit is on `main` and that the tag matches the app version, runs the tests, then runs `scripts/release.sh`. It uses that version's CHANGELOG section as the release notes, followed by `.github/release-footer.md`. That build job only has read access to the repository. A separate `publish` job, which runs none of the repository's code, gets write access and publishes the DMG, zip and checksums.
 
 You can run `scripts/release.sh` locally to test packaging. The output goes to `build/release/`.
 

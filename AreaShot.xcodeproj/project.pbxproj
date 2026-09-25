@@ -22,14 +22,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		6F23084877284F598F7D61C5 /* AreaShot */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = AreaShot;
-			sourceTree = "<group>";
-		};
 		462B5253EC4F48488F0829EF /* AreaShotTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = AreaShotTests;
+			sourceTree = "<group>";
+		};
+		6F23084877284F598F7D61C5 /* AreaShot */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AreaShot;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -158,14 +158,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		EB03AFEBDF064A34B19B6F91 /* Resources */ = {
+		80F429538929423BAA9671EE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		80F429538929423BAA9671EE /* Resources */ = {
+		EB03AFEBDF064A34B19B6F91 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -175,14 +175,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		D3E4D2D687BE41AA86E4A53F /* Sources */ = {
+		6EE5F93CB6B04AC39CD48CC7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6EE5F93CB6B04AC39CD48CC7 /* Sources */ = {
+		D3E4D2D687BE41AA86E4A53F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -207,20 +207,22 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 frvnzz";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
@@ -253,20 +255,22 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = AreaShot;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 frvnzz";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.frvnzz.AreaShot;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
@@ -329,20 +333,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		BBACA59C50344ACFAE52A9A4 /* Build configuration list for PBXProject "AreaShot" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				0DFD8BA5A1D6466E8E31B70F /* Debug */,
-				3C692B1556074599ADAE2BE1 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		995D955F95B44F66A975E370 /* Build configuration list for PBXNativeTarget "AreaShotTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A991C25289844BE7AE58734B /* Debug */,
 				D657F78AB2C04D9C8A5F502B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BBACA59C50344ACFAE52A9A4 /* Build configuration list for PBXProject "AreaShot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0DFD8BA5A1D6466E8E31B70F /* Debug */,
+				3C692B1556074599ADAE2BE1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

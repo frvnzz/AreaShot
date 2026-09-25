@@ -4,16 +4,14 @@ import Foundation
 /// user's Screenshot settings (save location, floating thumbnail, etc.).
 @MainActor
 final class SelectionCapture {
-    /// An absolute path, so a changed PATH can't substitute another binary.
-    static let screencaptureURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
-    /// `-i`: interactive selection. `-p`: use the Screenshot settings.
-    static let screencaptureArguments = ["-i", "-p"]
-
-    private let executableURL: URL
-    private let arguments: [String]
+    let executableURL: URL
+    let arguments: [String]
     private(set) var process: Process?
 
-    init(executableURL: URL = SelectionCapture.screencaptureURL, arguments: [String] = SelectionCapture.screencaptureArguments) {
+    /// - Parameters:
+    ///   - executableURL: An absolute path, so a changed PATH can't substitute another binary.
+    ///   - arguments: `-i`: interactive selection. `-p`: use the Screenshot settings.
+    init(executableURL: URL = URL(fileURLWithPath: "/usr/sbin/screencapture"), arguments: [String] = ["-i", "-p"]) {
         self.executableURL = executableURL
         self.arguments = arguments
     }

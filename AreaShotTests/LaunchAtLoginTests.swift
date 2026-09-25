@@ -11,7 +11,18 @@ struct LaunchAtLoginTests {
         (.requiresApproval, .openSystemSettings),
     ])
     func action(status: SMAppService.Status, expected: LaunchAtLogin.Action) {
-        #expect(LaunchAtLogin.action(for: status) == expected)
+        #expect(LaunchAtLogin.action(for: status, appIsOnReadOnlyVolume: false) == expected)
+    }
+
+    @Test(arguments: [
+        (SMAppService.Status.notRegistered, LaunchAtLogin.Action.moveToApplications),
+        (.notFound, .moveToApplications),
+        // Turning it off or reaching System Settings works from anywhere.
+        (.enabled, .unregister),
+        (.requiresApproval, .openSystemSettings),
+    ])
+    func actionOnReadOnlyVolume(status: SMAppService.Status, expected: LaunchAtLogin.Action) {
+        #expect(LaunchAtLogin.action(for: status, appIsOnReadOnlyVolume: true) == expected)
     }
 
     @Test(arguments: [
@@ -22,5 +33,10 @@ struct LaunchAtLoginTests {
     ])
     func menuState(status: SMAppService.Status, expected: NSControl.StateValue) {
         #expect(LaunchAtLogin.menuState(for: status) == expected)
+    }
+
+    @Test func installedAppIsNotOnReadOnlyVolume() {
+        // Otherwise Launch at Login would ask every user to move the app.
+        #expect(!LaunchAtLogin.isOnReadOnlyVolume(Bundle.main.bundleURL))
     }
 }

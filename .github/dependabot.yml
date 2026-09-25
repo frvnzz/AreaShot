@@ -7,3 +7,6 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+    # Wait a week before adopting a new release, so a compromised one is likely caught and pulled first.
+    cooldown:
+      default-days: 7

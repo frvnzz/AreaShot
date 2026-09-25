@@ -31,6 +31,8 @@ To check your download, put `SHA256SUMS.txt` from the release next to it and run
 
 With **VoiceOver**, press **VO-Space** on the icon to capture, or press **VO-Command-Space** and choose **Show Menu** to open the menu.
 
+With the **keyboard**, press **Control-F8** (on some keyboards **Fn-Control-F8**) to move to the icons at the right of the menu bar, use the arrow keys to select AreaShot, and press **Space** to open the menu.
+
 ### While selecting
 
 AreaShot uses the macOS screenshot tool, so the usual ⌘⇧4 controls work:
@@ -57,6 +59,8 @@ To start it again, open AreaShot from Applications, Spotlight or Launchpad.
 Right-click the icon and choose **Launch at Login**. A checkmark means it's on. Choose it again to turn it off.
 
 It also appears in **System Settings → General → Login Items**. If you switch it off there, choosing **Launch at Login** opens that settings page, because macOS only lets you turn it back on there.
+
+AreaShot has to be in your Applications folder for this. If you opened it straight from the disk image, it asks you to move it first.
 
 ### Change where screenshots are saved
 
@@ -113,7 +117,7 @@ tccutil reset ScreenCapture com.frvnzz.AreaShot
 **macOS says AreaShot can't be opened.**
 It isn't notarized. Follow step 3 under [Install](#install).
 
-**I hear a beep when I click the icon.**
+**AreaShot says it couldn't start a screenshot.**
 AreaShot couldn't start the macOS screenshot tool. Try ⌘⇧4. If that doesn't work either, the problem is with macOS, not AreaShot.
 
 ## Building and releasing

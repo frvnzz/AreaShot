@@ -4,8 +4,9 @@ on:
   push:
     tags: ["v*.*.*"]
 
-permissions:
-  contents: write
+# Each job gets only what it needs: build runs the repository's code with a read-only token,
+# publish runs none of it and only uploads the finished files.
+permissions: {}
 
 # One release at a time. Never cancel a run midway, or it could leave a half-published release.
 concurrency:
@@ -13,9 +14,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
-    runs-on: macos-26
+  build:
+    runs-on: xcode-27
     timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    env:
+      # The Xcode that builds and tests the app. Keep it in sync with ci.yml and CONTRIBUTING.md.
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,6 +42,7 @@ jobs:
           fi
 
       - name: Check tag matches app version
+        id: version
         run: |
           # Debug and Release each set MARKETING_VERSION; they must agree.
           VERSION=$(grep 'MARKETING_VERSION' AreaShot.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/' | sort -u)
@@ -46,6 +55,10 @@ jobs:
             exit 1
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Show Xcode version
+        run: xcodebuild -version
 
       - name: Test
         run: |
@@ -64,22 +77,45 @@ jobs:
             /^## \[/ { p = index($0, "## [" v "]") == 1; next }
             /^\[[^]]+\]: / { next }
             p
-          ' CHANGELOG.md > notes.md
-          if [ ! -s notes.md ]; then
+          ' CHANGELOG.md > build/release/notes.md
+          if [ ! -s build/release/notes.md ]; then
             echo "::error::No CHANGELOG entry found for $VERSION"
             exit 1
           fi
-          cat .github/release-footer.md >> notes.md
+          cat .github/release-footer.md >> build/release/notes.md
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release
+          path: |
+            build/release/AreaShot-${{ steps.version.outputs.version }}.dmg
+            build/release/AreaShot-${{ steps.version.outputs.version }}.zip
+            build/release/SHA256SUMS.txt
+            build/release/notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: release
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
             --title "AreaShot $VERSION" \
             --notes-file notes.md \
             --verify-tag \
-            build/release/AreaShot-"$VERSION".dmg \
-            build/release/AreaShot-"$VERSION".zip \
-            build/release/SHA256SUMS.txt
+            "AreaShot-$VERSION.dmg" \
+            "AreaShot-$VERSION.zip" \
+            SHA256SUMS.txt

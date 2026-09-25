@@ -8,9 +8,11 @@ struct SelectionCaptureTests {
     private static let sleep = URL(fileURLWithPath: "/bin/sleep")
 
     @Test func runsSystemScreencaptureInSelectionModeByDefault() {
-        #expect(SelectionCapture.screencaptureURL.path == "/usr/sbin/screencapture")
-        #expect(SelectionCapture.screencaptureArguments == ["-i", "-p"])
-        #expect(FileManager.default.isExecutableFile(atPath: SelectionCapture.screencaptureURL.path))
+        let capture = SelectionCapture()
+
+        #expect(capture.executableURL.path == "/usr/sbin/screencapture")
+        #expect(capture.arguments == ["-i", "-p"])
+        #expect(FileManager.default.isExecutableFile(atPath: capture.executableURL.path))
     }
 
     @Test func startLaunchesConfiguredCommand() throws {

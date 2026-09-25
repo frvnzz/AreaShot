@@ -5,6 +5,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-09-25
+
+### Added
+- You can open the menu from the keyboard: press **Control-F8** to move to the icons in the menu bar, select AreaShot, and press **Space**. With VoiceOver, VO-Space still starts a capture.
+- **About AreaShot** shows a copyright line and a link to the project page.
+
+### Changed
+- Right-click and Control-click open the menu as soon as you press, like other menus in the menu bar. You can press, drag to an item, and release.
+- If a screenshot can't be started, AreaShot shows an alert explaining why, instead of only beeping.
+- If AreaShot is running from the disk image, **Launch at Login** asks you to move it to Applications first, instead of adding a login item that stops working once the disk image is ejected.
+- Clicks and accessibility presses on the icon are now told apart more reliably.
+- The app's text can now be translated.
+- Releases are built and tested with Xcode 27.0, the same version used for development, instead of the build machine's default.
+
+### Fixed
+- The alert shown when Launch at Login can't be changed now includes the reason macOS gives.
+
+### Security
+- The release workflow builds with read-only repository access. A separate job, which runs none of the repository's code, publishes the release.
+- Dependabot waits a week before proposing a new GitHub Actions release, so a compromised release is likely caught first.
+
 ## [1.2.1] - 2026-09-25
 
 ### Changed
@@ -60,7 +81,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/frvnzz/AreaShot/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/frvnzz/AreaShot/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/frvnzz/AreaShot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/frvnzz/AreaShot/compare/v1.0.3...v1.1.0
