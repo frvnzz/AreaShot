@@ -1,0 +1,85 @@
+import AppKit
+import ServiceManagement
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem!
+    private var captureProcess: Process?
+    private let launchAtLoginItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+
+    private lazy var menu: NSMenu = {
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Capture Selection", action: #selector(captureSelection), keyEquivalent: "")
+        menu.addItem(.separator())
+        menu.addItem(launchAtLoginItem)
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quit AreaShot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        for item in menu.items where item.action != #selector(NSApplication.terminate(_:)) {
+            item.target = self
+        }
+        return menu
+    }()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        // Cmd-dragging the icon out of the menu bar quits the app.
+        statusItem.behavior = [.removalAllowed, .terminationOnRemoval]
+
+        guard let button = statusItem.button else { return }
+        let image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Capture Selection")
+        image?.isTemplate = true
+        button.image = image
+        button.toolTip = "AreaShot — click to capture a selection, right-click for options"
+        button.target = self
+        button.action = #selector(statusItemClicked)
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+    }
+
+    @objc private func statusItemClicked() {
+        guard let event = NSApp.currentEvent else { return }
+        if event.type == .rightMouseUp || event.modifierFlags.contains(.control) {
+            showMenu()
+        } else {
+            captureSelection()
+        }
+    }
+
+    private func showMenu() {
+        launchAtLoginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
+        statusItem.menu = menu
+        statusItem.button?.performClick(nil)
+        statusItem.menu = nil
+    }
+
+    /// Runs the same interactive selection capture as Cmd-Shift-4, honoring the
+    /// user's Screenshot settings (save location, floating thumbnail, etc.).
+    @objc private func captureSelection() {
+        guard captureProcess?.isRunning != true else { return }
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+        process.arguments = ["-i", "-p"]
+        do {
+            try process.run()
+            captureProcess = process
+        } catch {
+            NSSound.beep()
+        }
+    }
+
+    @objc private func toggleLaunchAtLogin() {
+        let service = SMAppService.mainApp
+        do {
+            if service.status == .enabled {
+                try service.unregister()
+            } else {
+                try service.register()
+            }
+        } catch {
+            let alert = NSAlert(error: error)
+            alert.messageText = "Couldn’t change Launch at Login"
+            NSApp.activate()
+            alert.runModal()
+        }
+    }
+}
