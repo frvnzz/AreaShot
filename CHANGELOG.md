@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-09-25
+
+### Fixed
+- The menu bar icon now comes back when you open AreaShot again after quitting it by ⌘-dragging the icon out of the menu bar. Before, AreaShot kept running with no icon.
+- Clicking the icon with VoiceOver or other assistive tools now starts a capture instead of doing nothing.
+
+### Changed
+- Smaller app binary: unused code is now stripped when linking.
+
 ## [1.0.1] - 2026-09-25
 
 ### Fixed
@@ -27,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/frvnzz/AreaShot/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/frvnzz/AreaShot/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/frvnzz/AreaShot/releases/tag/v1.0.0

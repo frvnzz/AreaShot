@@ -9,14 +9,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private lazy var menu: NSMenu = {
         let menu = NSMenu()
-        menu.addItem(withTitle: "Capture Selection", action: #selector(captureSelection), keyEquivalent: "")
+        menu.addItem(withTitle: "Capture Selection", action: #selector(captureSelection), keyEquivalent: "").target = self
         menu.addItem(.separator())
+        launchAtLoginItem.target = self
         menu.addItem(launchAtLoginItem)
         menu.addItem(.separator())
+        // No target: terminate(_:) travels the responder chain to NSApp.
         menu.addItem(withTitle: "Quit AreaShot", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        for item in menu.items where item.action != #selector(NSApplication.terminate(_:)) {
-            item.target = self
-        }
         return menu
     }()
 
@@ -24,6 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         // Cmd-dragging the icon out of the menu bar quits the app.
         statusItem.behavior = [.removalAllowed, .terminationOnRemoval]
+        // Removal persists isVisible = false, so without this the icon would stay hidden after a relaunch.
+        statusItem.isVisible = true
 
         guard let button = statusItem.button else { return }
         let image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "Capture Selection")
@@ -36,8 +37,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func statusItemClicked() {
-        guard let event = NSApp.currentEvent else { return }
-        if event.type == .rightMouseUp || event.modifierFlags.contains(.control) {
+        // Accessibility presses (e.g. VoiceOver) may have no mouse event; treat them as a plain click.
+        let event = NSApp.currentEvent
+        if event?.type == .rightMouseUp || event?.modifierFlags.contains(.control) == true {
             showMenu()
         } else {
             captureSelection()

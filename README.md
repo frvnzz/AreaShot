@@ -73,7 +73,7 @@ AreaShot only starts macOS's own `/usr/sbin/screencapture -i -p` when you click 
 - **Screen Recording:** macOS gives this permission to the app that starts `screencapture`, so the first capture may ask you to allow AreaShot. The permission covers the whole screen, but AreaShot uses it only for captures you start. You can revoke it at any time in **System Settings → Privacy & Security → Screen & System Audio Recording**.
 - **No network access.** No analytics, no update checks, no background activity.
 - **No other permissions:** no Accessibility, no keyboard monitoring or global hotkeys, no clipboard or file access. Screenshots go wherever your macOS Screenshot settings put them. AreaShot never reads them.
-- **No stored data.** AreaShot saves no settings or files. Launch at Login is kept by macOS in its Login Items list.
+- **No stored data.** AreaShot saves no settings or files. Launch at Login is kept by macOS in its Login Items list, and macOS remembers the icon's place in the menu bar.
 
 ## Update
 
@@ -89,6 +89,7 @@ AreaShot is ad-hoc signed, not signed with an Apple Developer ID. macOS ties the
 2. Quit AreaShot.
 3. Move **AreaShot** from Applications to the Trash.
 4. Optional: remove AreaShot from **System Settings → Privacy & Security → Screen & System Audio Recording**.
+5. Optional: remove the menu bar position macOS remembered for the icon by running `defaults delete com.frvnzz.AreaShot` in Terminal.
 
 Nothing else is left behind.
 
