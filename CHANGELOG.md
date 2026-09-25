@@ -5,10 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Added
-- CI workflow that builds the app on every push and pull request.
-- Release workflow that publishes a GitHub release when a `v*.*.*` tag is pushed.
-- Dependabot updates for GitHub Actions.
+## [1.0.1] - 2026-09-25
+
+### Fixed
+- Launch at Login now opens System Settings → Login Items when it was switched off there, since only you can turn it back on from there.
+
+### Changed
+- Releases are built and published by GitHub Actions, and every push is test-built in CI.
+- The app is compiled in Swift 6 language mode with full concurrency checking.
+- The build number (`CFBundleVersion`) now goes up with each release.
+
+### Security
+- GitHub Actions are pinned to full commit SHAs and don't keep the repository token after checkout. Dependabot keeps the pins up to date.
 
 ## [1.0.0] - 2026-09-25
 
@@ -19,5 +27,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - No Dock icon or windows.
 - Universal build for Apple silicon and Intel, macOS 14 or later.
 
-[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/frvnzz/AreaShot/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/frvnzz/AreaShot/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/frvnzz/AreaShot/releases/tag/v1.0.0

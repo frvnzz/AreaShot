@@ -23,7 +23,12 @@ VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Co
 NAME="AreaShot-$VERSION"
 
 codesign --verify --deep --strict "$APP"
-echo "Architectures: $(lipo -archs "$APP/Contents/MacOS/AreaShot")"
+ARCHS=$(lipo -archs "$APP/Contents/MacOS/AreaShot")
+echo "Architectures: $ARCHS"
+if [[ " $ARCHS " != *" arm64 "* || " $ARCHS " != *" x86_64 "* ]]; then
+  echo "error: expected a universal (arm64 + x86_64) binary" >&2
+  exit 1
+fi
 
 # Zip: ditto preserves bundle metadata, symlinks and code signatures.
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/$NAME.zip"

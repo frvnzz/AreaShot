@@ -70,9 +70,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func toggleLaunchAtLogin() {
         let service = SMAppService.mainApp
         do {
-            if service.status == .enabled {
+            switch service.status {
+            case .enabled:
                 try service.unregister()
-            } else {
+            case .requiresApproval:
+                // Registered, but switched off in System Settings. Only the user can turn it back on there.
+                SMAppService.openSystemSettingsLoginItems()
+            default:
                 try service.register()
             }
         } catch {

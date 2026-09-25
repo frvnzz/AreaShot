@@ -5,7 +5,7 @@
    ```sh
    xattr -dr com.apple.quarantine /Applications/AreaShot.app
    ```
-3. The first capture may ask for **Screen Recording** permission.
+3. The first capture may ask for **Screen Recording** permission. AreaShot uses it only for captures you start. It has no network access. If you're updating, you may need to grant the permission again.
 
 **Requirements:** macOS 14 or later. Universal build for Apple silicon and Intel.
 

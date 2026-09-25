@@ -12,11 +12,18 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check tag matches app version
         run: |
-          VERSION=$(grep -m1 'MARKETING_VERSION' AreaShot.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/')
+          # Debug and Release each set MARKETING_VERSION; they must agree.
+          VERSION=$(grep 'MARKETING_VERSION' AreaShot.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/' | sort -u)
+          if [ "$(printf '%s\n' "$VERSION" | wc -l)" -ne 1 ]; then
+            echo "::error::MARKETING_VERSION differs between build configurations: $(echo $VERSION)"
+            exit 1
+          fi
           if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match MARKETING_VERSION $VERSION"
             exit 1
@@ -44,6 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
             --title "AreaShot $VERSION" \
             --notes-file notes.md \
             --verify-tag \

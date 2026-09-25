@@ -23,6 +23,17 @@ Screenshots follow your regular macOS Screenshot settings for save location, flo
 
 Requires macOS 14 or later. It runs natively on both Apple silicon and Intel Macs.
 
+## Privacy and permissions
+
+AreaShot only starts macOS's own `/usr/sbin/screencapture -i -p` when you click the icon or choose **Capture Selection**. It never captures anything by itself.
+
+- **Screen Recording:** macOS gives this permission to the app that starts `screencapture`, so the first capture may ask you to allow AreaShot. The permission covers the whole screen, but AreaShot uses it only for captures you start. You can revoke it at any time in System Settings → Privacy & Security → Screen & System Audio Recording.
+- **No network access.** No analytics, no update checks, no background activity.
+- **No other permissions:** no Accessibility, no keyboard monitoring or global hotkeys, no clipboard or file access. Screenshots go wherever your macOS Screenshot settings put them. AreaShot never reads them.
+- **Launch at Login** is off by default and only turns on when you choose it. It uses the system Login Items list, so you can also remove it in System Settings → General → Login Items.
+
+AreaShot is ad-hoc signed, not signed with an Apple Developer ID. macOS ties the Screen Recording permission to the exact build, so you'll need to grant it again after each update or rebuild. If the old entry stays in the list, remove it with **−** before you add AreaShot again.
+
 ## Build
 
 Open `AreaShot.xcodeproj` in Xcode and run it, or build from the command line:
@@ -32,13 +43,13 @@ xcodebuild -project AreaShot.xcodeproj -scheme AreaShot -configuration Release -
 cp -R build/Build/Products/Release/AreaShot.app /Applications/
 ```
 
-The first capture may ask for **Screen Recording** permission (System Settings → Privacy & Security). The app is ad-hoc signed, so you may need to grant it again after rebuilding.
+The first capture may ask for **Screen Recording** permission (see [Privacy and permissions](#privacy-and-permissions)).
 
 ## Release
 
 Releases are built and published by GitHub Actions when you push a version tag:
 
-1. Set `MARKETING_VERSION` in the Xcode project, for example `1.1.0`.
+1. Set `MARKETING_VERSION` in the Xcode project, for example `1.1.0`, following [Semantic Versioning](https://semver.org). Also increase `CURRENT_PROJECT_VERSION` (the build number) by one.
 2. Move the `Unreleased` entries in `CHANGELOG.md` into a new `## [1.1.0] - YYYY-MM-DD` section.
 3. Commit, then tag and push:
    ```sh
